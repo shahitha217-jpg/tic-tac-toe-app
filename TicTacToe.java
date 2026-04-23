@@ -1,22 +1,19 @@
-import java.util.Scanner;
+public class TicTacToe {
 
-class Tic_Tac_ToeApp {
+    // Method to convert slot → row & column
+    public static int[] getPosition(int slot) {
+        int index = slot - 1;   // convert to 0-based
+        int row = index / 3;
+        int col = index % 3;
 
-    // Method to get slot input from user
-    public static int getSlotInput() {
-        Scanner sc = new Scanner(System.in);
-
-        System.out.print("Enter a slot number (1-9): ");
-
-        int slot = sc.nextInt();  // Read integer input
-
-        return slot;  // Return slot value to game logic
+        return new int[]{row, col};
     }
 
     public static void main(String[] args) {
+        int slot = 5; // example input
 
-        int chosenSlot = getSlotInput();
-
-        System.out.println("You selected slot: " + chosenSlot);
+        int[] pos = getPosition(slot);
+        System.out.println("Row: " + pos[0]);
+        System.out.println("Column: " + pos[1]);
     }
 }
