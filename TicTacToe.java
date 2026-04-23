@@ -1,19 +1,37 @@
 public class TicTacToe {
 
-    // Method to convert slot → row & column
-    public static int[] getPosition(int slot) {
-        int index = slot - 1;   // convert to 0-based
-        int row = index / 3;
-        int col = index % 3;
+    // Validate move
+    public static boolean isValidMove(char[][] board, int row, int col) {
 
-        return new int[]{row, col};
+        // Check bounds
+        if (row < 0 || row > 2 || col < 0 || col > 2) {
+            System.out.println("Invalid position! Out of bounds.");
+            return false;
+        }
+
+        // Check if cell is empty
+        if (board[row][col] != '-') {
+            System.out.println("Cell already occupied!");
+            return false;
+        }
+
+        return true;
     }
 
     public static void main(String[] args) {
-        int slot = 5; // example input
+        char[][] board = {
+            {'-', '-', '-'},
+            {'-', '-', '-'},
+            {'-', '-', '-'}
+        };
 
-        int[] pos = getPosition(slot);
-        System.out.println("Row: " + pos[0]);
-        System.out.println("Column: " + pos[1]);
+        int row = 1;
+        int col = 1;
+
+        if (isValidMove(board, row, col)) {
+            System.out.println("Move is valid!");
+        } else {
+            System.out.println("Move is invalid!");
+        }
     }
 }
