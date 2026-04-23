@@ -1,28 +1,17 @@
-import java.util.Random;
+import java.util.Scanner;
 
 public class TicTacToe {
 
-    // UC4: Convert slot → position
-    public static int[] getPosition(int slot) {
-        int index = slot - 1;
-        int row = index / 3;
-        int col = index % 3;
-        return new int[]{row, col};
-    }
+    static char[][] board = {
+        {'-', '-', '-'},
+        {'-', '-', '-'},
+        {'-', '-', '-'}
+    };
 
-    // UC5: Validate move
-    public static boolean isValidMove(char[][] board, int row, int col) {
-        if (row < 0 || row > 2 || col < 0 || col > 2) return false;
-        return board[row][col] == '-';
-    }
+    static Scanner sc = new Scanner(System.in);
 
-    // UC6: Update board
-    public static void updateBoard(char[][] board, int row, int col, char symbol) {
-        board[row][col] = symbol;
-    }
-
-    // UC1: Display board
-    public static void printBoard(char[][] board) {
+    // Print board
+    public static void printBoard() {
         for (int i = 0; i < 3; i++) {
             for (int j = 0; j < 3; j++) {
                 System.out.print(board[i][j] + " ");
@@ -31,33 +20,92 @@ public class TicTacToe {
         }
     }
 
-    // UC7: Computer move
-    public static void computerMove(char[][] board, char symbol) {
-        Random rand = new Random();
-
+    // Get input (UC3)
+    public static int getSlot() {
+        int slot;
         while (true) {
-            int slot = rand.nextInt(9) + 1; // 1–9
-            int[] pos = getPosition(slot);
+            System.out.print("Enter slot (1-9): ");
+            slot = sc.nextInt();
+            if (slot >= 1 && slot <= 9) break;
+            System.out.println("Invalid input!");
+        }
+        return slot;
+    }
 
-            if (isValidMove(board, pos[0], pos[1])) {
-                updateBoard(board, pos[0], pos[1], symbol);
-                System.out.println("Computer chose slot: " + slot);
-                break;
+    // Convert slot (UC4)
+    public static int[] getPosition(int slot) {
+        int index = slot - 1;
+        return new int[]{index / 3, index % 3};
+    }
+
+    // Validate (UC5)
+    public static boolean isValidMove(int r, int c) {
+        return board[r][c] == '-';
+    }
+
+    // Update (UC6)
+    public static void updateBoard(int r, int c, char sym) {
+        board[r][c] = sym;
+    }
+
+    // Check win (basic)
+    public static boolean checkWin(char s) {
+        for (int i = 0; i < 3; i++) {
+            if (board[i][0] == s && board[i][1] == s && board[i][2] == s) return true;
+            if (board[0][i] == s && board[1][i] == s && board[2][i] == s) return true;
+        }
+        if (board[0][0] == s && board[1][1] == s && board[2][2] == s) return true;
+        if (board[0][2] == s && board[1][1] == s && board[2][0] == s) return true;
+        return false;
+    }
+
+    // Check draw
+    public static boolean isDraw() {
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
+                if (board[i][j] == '-') return false;
             }
         }
+        return true;
     }
 
     public static void main(String[] args) {
 
-        char[][] board = {
-            {'-', '-', '-'},
-            {'-', '-', '-'},
-            {'-', '-', '-'}
-        };
+        char currentPlayer = 'X';
+        boolean gameOver = false;
 
-        computerMove(board, 'O');
+        System.out.println("Game Start!");
+        printBoard();
 
-        System.out.println("Board after computer move:");
-        printBoard(board);
+        while (!gameOver) {
+
+            System.out.println("\nPlayer " + currentPlayer + " turn");
+
+            int slot = getSlot();
+            int[] pos = getPosition(slot);
+
+            if (!isValidMove(pos[0], pos[1])) {
+                System.out.println("Cell occupied! Try again.");
+                continue;
+            }
+
+            updateBoard(pos[0], pos[1], currentPlayer);
+            printBoard();
+
+            // Check win
+            if (checkWin(currentPlayer)) {
+                System.out.println("Player " + currentPlayer + " wins!");
+                gameOver = true;
+            }
+            // Check draw
+            else if (isDraw()) {
+                System.out.println("Game is a draw!");
+                gameOver = true;
+            }
+            // Switch turn
+            else {
+                currentPlayer = (currentPlayer == 'X') ? 'O' : 'X';
+            }
+        }
     }
 }
