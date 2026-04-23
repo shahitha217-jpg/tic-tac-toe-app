@@ -1,54 +1,35 @@
 public class TicTacToe {
 
-    // Check winner
-    public static boolean checkWinner(char[][] board, char symbol) {
+    // Method to update board
+    public static void updateBoard(char[][] board, int row, int col, char symbol) {
+        board[row][col] = symbol;
+    }
 
-        // Check rows
+    // Method to display board
+    public static void printBoard(char[][] board) {
         for (int i = 0; i < 3; i++) {
-            if (board[i][0] == symbol &&
-                board[i][1] == symbol &&
-                board[i][2] == symbol) {
-                return true;
+            for (int j = 0; j < 3; j++) {
+                System.out.print(board[i][j] + " ");
             }
+            System.out.println();
         }
-
-        // Check columns
-        for (int i = 0; i < 3; i++) {
-            if (board[0][i] == symbol &&
-                board[1][i] == symbol &&
-                board[2][i] == symbol) {
-                return true;
-            }
-        }
-
-        // Check diagonals
-        if (board[0][0] == symbol &&
-            board[1][1] == symbol &&
-            board[2][2] == symbol) {
-            return true;
-        }
-
-        if (board[0][2] == symbol &&
-            board[1][1] == symbol &&
-            board[2][0] == symbol) {
-            return true;
-        }
-
-        return false;
     }
 
     public static void main(String[] args) {
 
         char[][] board = {
-            {'X', 'X', 'X'},
-            {'-', 'O', '-'},
-            {'-', '-', 'O'}
+            {'-', '-', '-'},
+            {'-', '-', '-'},
+            {'-', '-', '-'}
         };
 
-        if (checkWinner(board, 'X')) {
-            System.out.println("Player X wins!");
-        } else {
-            System.out.println("No winner yet.");
-        }
+        int row = 1;
+        int col = 1;
+        char symbol = 'X';
+
+        updateBoard(board, row, col, symbol);
+
+        System.out.println("Updated Board:");
+        printBoard(board);
     }
 }
