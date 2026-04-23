@@ -1,24 +1,22 @@
 public class TicTacToe {
 
-    // Validate move
-    public static boolean isValidMove(char[][] board, int row, int col) {
+    // Method to update board
+    public static void updateBoard(char[][] board, int row, int col, char symbol) {
+        board[row][col] = symbol;
+    }
 
-        // Check bounds
-        if (row < 0 || row > 2 || col < 0 || col > 2) {
-            System.out.println("Invalid position! Out of bounds.");
-            return false;
+    // Method to display board
+    public static void printBoard(char[][] board) {
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
+                System.out.print(board[i][j] + " ");
+            }
+            System.out.println();
         }
-
-        // Check if cell is empty
-        if (board[row][col] != '-') {
-            System.out.println("Cell already occupied!");
-            return false;
-        }
-
-        return true;
     }
 
     public static void main(String[] args) {
+
         char[][] board = {
             {'-', '-', '-'},
             {'-', '-', '-'},
@@ -27,11 +25,11 @@ public class TicTacToe {
 
         int row = 1;
         int col = 1;
+        char symbol = 'X';
 
-        if (isValidMove(board, row, col)) {
-            System.out.println("Move is valid!");
-        } else {
-            System.out.println("Move is invalid!");
-        }
+        updateBoard(board, row, col, symbol);
+
+        System.out.println("Updated Board:");
+        printBoard(board);
     }
 }
